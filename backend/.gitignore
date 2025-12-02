@@ -1,0 +1,42 @@
+# Ignore dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Ignore build output
+dist/
+build/
+*.tsbuildinfo
+
+# Ignore environment variables
+.env
+.env.local
+.env.*.local
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore uploads
+uploads/
+
+# Ignore test coverage
+coverage/
+*.lcov
+
+# Ignore logs
+logs/
+*.log
+
+# Ignore Prisma migrations lock
+prisma/*.db
+prisma/*.db-journal

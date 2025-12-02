@@ -1,0 +1,158 @@
+// Rihlaty Sudan - Database Schema
+// This is the blueprint for your PostgreSQL database
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// User Model
+model User {
+  id        String    @id @default(uuid())
+  email     String    @unique
+  password  String    // Hashed password with bcrypt
+  name      String
+  phone     String
+  city      String?
+  avatar    String?   // Profile picture URL
+  role      Role      @default(USER)
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@map("users")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+// Company Model
+model Company {
+  id           String @id @default(uuid())
+  name         String @unique
+  contactPhone String
+  logoUrl      String?
+  buses        Bus[]
+  trips        Trip[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("companies")
+}
+
+// Bus Model
+model Bus {
+  id          String   @id @default(uuid())
+  plateNumber String   @unique
+  type        BusType  @default(STANDARD)
+  seats       Int      // Total capacity (e.g., 45)
+  images      String[] @default([]) // Array of image URLs
+  companyId   String
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  trips       Trip[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("buses")
+}
+
+enum BusType {
+  VIP
+  STANDARD
+  ECONOMY
+}
+
+// Route Model
+model Route {
+  id        String @id @default(uuid())
+  fromCity  String
+  toCity    String
+  distance  Int?   // In km
+  duration  String // Estimated time (e.g., "10 ساعات")
+  trips     Trip[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([fromCity, toCity])
+  @@map("routes")
+}
+
+// Trip Model (specific instance of a route on a specific date)
+model Trip {
+  id            String    @id @default(uuid())
+  date          DateTime  // Date of the trip
+  departureTime DateTime  // Specific timestamp for departure
+  price         Float
+  routeId       String
+  route         Route     @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  busId         String
+  bus           Bus       @relation(fields: [busId], references: [id], onDelete: Cascade)
+  companyId     String
+  company       Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  bookings      Booking[]
+  features      String[]  // ['WiFi', 'AC', 'USB Charging']
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Note: availableSeats is computed based on bus.seats - sum(bookings.seatNumbers)
+  @@index([date])
+  @@index([routeId])
+  @@index([companyId])
+  @@index([date, routeId])
+  @@map("trips")
+}
+
+// Booking Model
+model Booking {
+  id          String        @id @default(uuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tripId      String
+  trip        Trip          @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  seatNumbers Int[]         // Array of booked seat numbers [1, 2, 15]
+  totalPrice  Float
+  status      BookingStatus @default(PENDING)
+  paymentUrl  String?       // Link to uploaded payment receipt (optional)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([tripId])
+  @@index([status])
+  @@map("bookings")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+// Contact Model
+model Contact {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String
+  email     String?
+  subject   String
+  message   String   @db.Text
+  status    ContactStatus @default(NEW)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("contacts")
+}
+
+enum ContactStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
