@@ -1,103 +1,94 @@
-# 🚌 Rihlaty Sudan - Bus Booking Platform
+<div align="center">
 
-A modern, full-stack bus ticket booking system for Sudan with user authentication, real-time seat availability, and admin dashboard.
+# 🚌 Rihlaty Sudan
 
-## 🎯 Features
+**Modern Bus Booking Platform for Sudan**
 
-- 🔐 User Authentication (JWT)
-- 🔍 Search trips by route, date, and company
-- 💺 Real-time seat selection with live availability
-- 📱 Responsive design (Mobile & Desktop)
-- 🎫 Digital ticket generation with QR codes
-- 👨‍💼 Admin dashboard for managing trips, companies, and bookings
-- 📊 Booking status tracking (Pending, Confirmed, Cancelled)
-- 🚀 Optimized performance with database indexing
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat&logo=nestjs&logoColor=white)](https://nestjs.com/)
+[![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat&logo=supabase&logoColor=white)](https://supabase.com/)
 
-## 🏗️ Tech Stack
+A full-stack bus ticket booking system with user authentication, real-time seat selection, QR code tickets, and comprehensive admin dashboard.
 
-**Frontend:** React 19, TypeScript, Vite, Tailwind CSS, React Router  
-**Backend:** NestJS, PostgreSQL (Supabase), Prisma ORM  
-**Authentication:** JWT, Passport, bcryptjs  
-**File Storage:** Supabase Storage
+[Features](#-features) • [Tech Stack](#-tech-stack) • [Quick Start](#-quick-start) • [Deployment](#-deployment)
+
+</div>
 
 ---
 
-## 📋 Prerequisites
+## ✨ Features
 
-Before you begin, ensure you have installed:
-- **Node.js** (v18 or higher) - [Download](https://nodejs.org/)
-- **npm** or **pnpm** (comes with Node.js)
-- **Git** - [Download](https://git-scm.com/)
+- 🔐 **JWT Authentication** - Secure user registration and login
+- 🔍 **Smart Search** - Filter trips by route, date, and bus company
+- 💺 **Live Seat Selection** - Real-time seat availability with visual picker
+- 🎫 **Digital Tickets** - QR code generation for mobile tickets
+- 👨‍💼 **Admin Dashboard** - Manage trips, companies, bookings, and routes
+- 📱 **Responsive Design** - Optimized for mobile and desktop
+- 🚫 **24-Hour Cancellation** - Policy enforcement before trip departure
+
+## 🛠️ Tech Stack
+
+**Frontend**  
+React 19 • TypeScript • Vite • Tailwind CSS • React Router
+
+**Backend**  
+NestJS • Supabase (PostgreSQL) • Prisma ORM • Passport JWT
+
+**Storage**  
+Supabase Storage
 
 ---
 
-## 🚀 Installation & Setup
+## 🚀 Quick Start
 
-### 1️⃣ Clone the Repository
+### Prerequisites
+
+- **Node.js** 18+ ([Download](https://nodejs.org/))
+- **npm** or **pnpm**
+- **Git**
+
+### Installation
 
 ```bash
-git clone https://github.com/AltagiAbdallah/sharebit.git
+# 1. Clone repository
+git clone https://github.com/AltagiAbdallah/rihlaty-sudan.git
 cd rihlaty-sudan
-```
 
-### 2️⃣ Backend Setup
-
-```bash
-# Navigate to backend directory
+# 2. Setup Backend
 cd backend
-
-# Install dependencies
 npm install
 
-# Create .env file with your Supabase credentials
-# Copy .env.example to .env and fill in your values:
-DATABASE_URL="your-supabase-connection-string"
-DIRECT_URL="your-supabase-direct-url"
-JWT_SECRET="your-secret-key"
-SUPABASE_URL="your-supabase-project-url"
-SUPABASE_KEY="your-supabase-anon-key"
+# Create .env file with your credentials:
+# DATABASE_URL="postgresql://..."
+# DIRECT_URL="postgresql://..."
+# JWT_SECRET="your-secret-key"
+# SUPABASE_URL="https://your-project.supabase.co"
+# SUPABASE_KEY="your-anon-key"
 
-# Generate Prisma Client
 npm run prisma:generate
-
-# Run database migrations
 npm run prisma:migrate
-
-# Seed the database with sample data
 npm run prisma:seed
+npm run dev  # Runs on http://localhost:3000
 
-# Start the backend server (runs on http://localhost:3000)
-npm run dev
-```
-
-**Seed Data Credentials:**
-- **Admin:** admin@rihlaty.com / admin123
-- **User:** user@test.com / user123
-
-### 3️⃣ Frontend Setup
-
-Open a new terminal:
-
-```bash
-# Navigate to project root (if in backend folder)
+# 3. Setup Frontend (new terminal)
 cd ..
-
-# Install dependencies
 npm install
-
-# Create .env.local file (optional - default API URL is http://localhost:3000)
-# If your backend runs on a different port, create .env.local:
-VITE_API_URL=http://localhost:3000
-
-# Start the frontend development server (runs on http://localhost:5173)
-npm run dev
+npm run dev  # Runs on http://localhost:5173
 ```
 
-### 4️⃣ Access the Application
+### Access the App
 
 - **Frontend:** http://localhost:5173
 - **Backend API:** http://localhost:3000/api
-- **Admin Dashboard:** http://localhost:5173/admin (login with admin credentials)
+- **Admin Panel:** http://localhost:5173/admin
+
+### Test Credentials
+
+```
+Admin: admin@rihlaty.com / admin123
+User:  user@test.com / user123
+```
 
 ---
 
@@ -105,79 +96,26 @@ npm run dev
 
 ```
 rihlaty-sudan/
-├── backend/                    # NestJS Backend
+├── backend/                # NestJS API
 │   ├── src/
-│   │   ├── auth/              # Authentication module
-│   │   ├── trips/             # Trips management
-│   │   ├── bookings/          # Booking system with tickets
-│   │   ├── admin/             # Admin operations
-│   │   ├── upload/            # File upload service
-│   │   └── prisma/            # Database service
-│   ├── prisma/
-│   │   ├── schema.prisma      # Database schema
-│   │   └── seed.ts            # Sample data seeder
-│   └── package.json
+│   │   ├── auth/          # Authentication & JWT
+│   │   ├── trips/         # Trip management
+│   │   ├── bookings/      # Booking & tickets
+│   │   ├── admin/         # Admin operations
+│   │   └── prisma/        # Database service
+│   └── prisma/
+│       ├── schema.prisma  # Database schema
+│       └── seed.ts        # Sample data
 │
-├── components/                 # React Components
-│   ├── Navbar.tsx
-│   └── Footer.tsx
-├── pages/                      # Page Components
+├── pages/                  # React pages
 │   ├── Home.tsx
-│   ├── Login.tsx
 │   ├── Trips.tsx
 │   ├── Booking.tsx
 │   ├── MyTrips.tsx
-│   ├── Admin.tsx
-│   └── ...
-├── context/                    # React Context
-│   └── AuthContext.tsx
-├── src/
-│   └── services/
-│       └── api.ts             # API service layer
-├── App.tsx                     # Main app component
-├── index.tsx                   # React entry point
-├── types.ts                    # TypeScript types
-└── package.json
-
-```
-
----
-
-## 🗄️ Database Schema
-
-The application uses PostgreSQL with the following main models:
-
-- **User** - User accounts with roles (USER/ADMIN)
-- **Company** - Bus companies
-- **Bus** - Fleet management with types (VIP/STANDARD/ECONOMY)
-- **Route** - City-to-city routes
-- **Trip** - Scheduled trips with pricing
-- **Booking** - User reservations with seat selection
-- **Contact** - Contact form submissions
-
----
-
-## 🔧 Available Scripts
-
-### Backend (in `backend/` folder)
-
-```bash
-npm run dev              # Start development server with hot reload
-npm run build            # Build for production
-npm run start:prod       # Start production server
-npm run prisma:generate  # Generate Prisma Client
-npm run prisma:migrate   # Run database migrations
-npm run prisma:seed      # Seed database with sample data
-npm run prisma:studio    # Open Prisma Studio (database GUI)
-```
-
-### Frontend (in root folder)
-
-```bash
-npm run dev              # Start Vite development server
-npm run build            # Build for production
-npm run preview          # Preview production build locally
-npm run lint             # Run ESLint
+│   └── Admin.tsx
+├── components/             # Reusable components
+├── context/                # React Context (Auth)
+└── App.tsx
 ```
 
 ---
@@ -187,15 +125,10 @@ npm run lint             # Run ESLint
 ### Backend `.env`
 
 ```env
-# Database (Supabase PostgreSQL)
 DATABASE_URL="postgresql://user:pass@host:5432/db?pgbouncer=true"
 DIRECT_URL="postgresql://user:pass@host:5432/db"
-
-# JWT Authentication
-JWT_SECRET="your-secret-key-change-this"
-
-# Supabase Storage
-SUPABASE_URL="https://your-project.supabase.co"
+JWT_SECRET="change-this-secret-key"
+SUPABASE_URL="https://xxxxx.supabase.co"
 SUPABASE_KEY="your-anon-key"
 ```
 
@@ -207,125 +140,16 @@ VITE_API_URL=http://localhost:3000
 
 ---
 
-## 📦 Deployment
+## 📜 License
 
-### Deploy Backend (NestJS)
-
-**Recommended platforms:** Railway, Render, Heroku, or any Node.js hosting
-
-```bash
-cd backend
-npm run build
-npm run start:prod
-```
-
-### Deploy Frontend (React + Vite)
-
-**Recommended platforms:** Vercel, Netlify, or Cloudflare Pages
-
-```bash
-npm run build
-# Deploy the 'dist' folder
-```
-
-**Important:** Update `VITE_API_URL` in frontend `.env.local` to point to your deployed backend URL.
+MIT License - See [LICENSE](LICENSE) for details
 
 ---
 
-## 🧪 Testing the Application
+<div align="center">
 
-1. **Register a new user** or use test credentials
-2. **Search for trips** from the homepage
-3. **Book a trip** by selecting seats
-4. **View bookings** in "My Trips" section
-5. **Login as admin** to access the dashboard
-6. **Manage trips, companies, and bookings** from admin panel
+**Developed with ❤️ by Altagi**
 
----
+[Report Bug](https://github.com/AltagiAbdallah/rihlaty-sudan/issues) • [Request Feature](https://github.com/AltagiAbdallah/rihlaty-sudan/issues)
 
-## 🐛 Troubleshooting
-
-**Backend not starting?**
-- Check if `.env` file exists with correct credentials
-- Verify Supabase database is accessible
-- Run `npm run prisma:generate` to regenerate Prisma Client
-
-**Frontend can't connect to backend?**
-- Ensure backend is running on http://localhost:3000
-- Check browser console for CORS errors
-- Verify `VITE_API_URL` in `.env.local` (if set)
-
-**Database connection issues?**
-- Verify Supabase credentials in `.env`
-- Check if your IP is allowed in Supabase dashboard
-- Use `DIRECT_URL` for migrations, `DATABASE_URL` for pooling
-
-**Trips not showing?**
-- Run `npm run prisma:seed` in backend folder
-- Check browser network tab for API errors
-- Verify backend server is running
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-## 👥 Credits
-
-Developed by **Fatima** - Rihlaty Sudan Bus Booking Platform
-
----
-
-## 📞 Support
-
-For issues or questions, please open an issue on the [GitHub repository](https://github.com/AltagiAbdallah/sharebit/issues).
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18+
-- Docker Desktop
-- Git
-
-### Installation
-
-```bash
-# 1. Setup Backend
-cd backend
-npm install
-npm run docker:up
-npm run prisma:generate
-npm run prisma:migrate
-npm run prisma:seed
-npm run dev
-
-# 2. Setup Frontend (new terminal)
-cd ..
-npm install
-npm run dev
-```
-
-**Access:**
-- Frontend: http://localhost:5173
-- Backend API: http://localhost:3000/api
-
-**Test Accounts:**
-- Admin: `admin@rihlaty.com` / `admin123`
-- User: `user@test.com` / `user123`
-
-## 📚 Documentation
-
-- [Backend Setup Guide](./backend/README.md)
-- [Quick Start Guide](./backend/QUICKSTART.md)
-- [Frontend Integration](./FRONTEND_INTEGRATION.md)
-
-## 👨‍💻 Author
-
-**Fatima** - Full Stack Developer
-
-## 📄 License
-
-MIT License
+</div>
